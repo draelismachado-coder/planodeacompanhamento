@@ -921,13 +921,16 @@ const IC={
  extra:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/>',
  checkup:'<path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/>'
 };
-const FRENTES={m:{nome:'Saúde mental',cor:'#C9A45C'},c:{nome:'Corpo e metabolismo',cor:'#2F6B4A'},v:{nome:'Movimento e espiritualidade',cor:'#6F9470'},x:{nome:'Complementares',cor:'#7A5C22'}};
+const FRENTES={m:{nome:'Saúde mental',cor:'#C9A45C'},c:{nome:'Corpo e metabolismo',cor:'#2F6B4A'},v:{nome:'Movimento e espiritualidade',cor:'#6F9470'},n:{nome:'Nutrologia feminina',cor:'#9C6B5A'},x:{nome:'Nutrologia pediátrica',cor:'#7A5C22'}};
 const AREAS=[
  {id:'ansiedade',f:'m',nome:'Ansiedade e estresse',desc:'O emocional que também pesa no corpo.'},
  {id:'autoestima',f:'m',nome:'Autoestima',desc:'A relação com o espelho e com o próprio corpo.'},
  {id:'sono',f:'m',nome:'Sono e energia',desc:'Noites mal dormidas e dias sem disposição.'},
  {id:'libido',f:'m',nome:'Libido',desc:'Desejo em baixa também é saúde.'},
- {id:'diabetes',f:'c',nome:'Diabetes tipo 2',desc:'Com controle e acompanhamento, a vida segue.'},
+ {id:'diabetes',f:'c',nome:'Diabetes tipos 1 e 2',desc:'Com controle e acompanhamento, a vida segue.'},
+ {id:'insulina',f:'c',nome:'Resistência à insulina',desc:'Sinal de alerta que dá para reverter com cuidado.'},
+ {id:'tireoide',f:'c',nome:'Saúde hormonal e tireoide',desc:'Hormônios em equilíbrio para o corpo funcionar bem.'},
+ {id:'vitaminas',f:'c',nome:'Deficiência de vitaminas e minerais',desc:'Investigação e reposição do que falta ao seu corpo.'},
  {id:'peso',f:'c',nome:'Emagrecimento e efeito sanfona',desc:'Para quem nunca conseguiu emagrecer de vez.'},
  {id:'menopausa',f:'c',nome:'Perimenopausa e menopausa',desc:'As mudanças hormonais de cada fase.'},
  {id:'lipedema',f:'c',nome:'Lipedema',desc:'O acúmulo de gordura doloroso em pernas e braços.'},
@@ -936,7 +939,22 @@ const AREAS=[
  {id:'composicao',f:'v',nome:'Composição corporal',desc:'Músculo, força e disposição, além da balança.'},
  {id:'alimentacao',f:'v',nome:'Alimentação simples',desc:'Mudanças graduais, que cabem na rotina.'},
  {id:'habitos',f:'v',nome:'Hábitos e constância',desc:'Pequenos passos que se sustentam: 1% ao dia.'},
- {id:'infancia',f:'x',nome:'Peso e alimentação na infância',desc:'Acompanhamento de crianças e adolescentes, com a família junto.'}
+ {id:'agua',f:'v',nome:'Hidratação',desc:'A quantidade ideal de água para o seu peso.'},
+ {id:'nf-hormonal',f:'n',nome:'Saúde hormonal da mulher',desc:'Cada fase com o cuidado que ela pede.'},
+ {id:'nf-menopausa',f:'n',nome:'Perimenopausa e menopausa',desc:'As mudanças hormonais acompanhadas de perto.'},
+ {id:'nf-emagrecimento',f:'n',nome:'Emagrecimento e composição corporal',desc:'Perder gordura e preservar músculo.'},
+ {id:'nf-obesidade',f:'n',nome:'Obesidade e alterações metabólicas',desc:'Tratamento com acompanhamento contínuo.'},
+ {id:'nf-insulina',f:'n',nome:'Resistência à insulina',desc:'Identificar cedo e reverter com cuidado.'},
+ {id:'nf-vitaminas',f:'n',nome:'Deficiências de vitaminas e minerais',desc:'Investigação e reposição individualizadas.'},
+ {id:'nf-ossea',f:'n',nome:'Saúde óssea e muscular',desc:'Força e estrutura para todas as fases da vida.'},
+ {id:'nf-avaliacao',f:'n',nome:'Avaliação nutricional e metabólica',desc:'O ponto de partida para um plano individual.'},
+ {id:'np-crescimento',f:'x',nome:'Avaliação do crescimento e desenvolvimento',desc:'Acompanhar cada etapa da infância.'},
+ {id:'np-obesidade',f:'x',nome:'Obesidade infantil',desc:'Cuidado com a criança e com a família junto.'},
+ {id:'np-sobrepeso',f:'x',nome:'Sobrepeso e alterações metabólicas',desc:'Intervenção cedo, antes que vire doença.'},
+ {id:'np-deficiencias',f:'x',nome:'Deficiências nutricionais',desc:'Vitaminas e minerais em dia para crescer bem.'},
+ {id:'np-seletividade',f:'x',nome:'Seletividade alimentar',desc:'Quando comer vira um desafio em casa.'},
+ {id:'np-metabolismo',f:'x',nome:'Alterações do metabolismo',desc:'Investigação e acompanhamento próximo.'},
+ {id:'np-tireoide',f:'x',nome:'Função tireoidiana',desc:'Avaliação da tireoide e acompanhamento das alterações.'}
 ];
 const CRONO_PADRAO={
  inicio:[{x:'Plano individualizado a partir da sua história e dos seus exames',b:1},{x:'Definição das prioridades do acompanhamento',b:0},{x:'Orientações de rotina: alimentação, sono e movimento',b:0}],
@@ -956,8 +974,10 @@ const ADD_PADRAO=[
 ];
 const CUIDAR_PADRAO={
  'Saúde mental':[['Ansiedade e estresse no dia a dia','Acolhimento e acompanhamento clínico, com encaminhamento quando indicado'],['Autoestima e relação com o corpo','Cuidado integrado entre corpo e emocional'],['Sono ruim e cansaço','Investigação das causas e ajustes de rotina'],['Libido em baixa','Avaliação clínica e hormonal']],
- 'Corpo e metabolismo':[['Diabetes tipo 2','Controle glicêmico e acompanhamento próximo'],['Dificuldade para emagrecer ou efeito sanfona','Investigação metabólica e estratégia individual'],['Sintomas da perimenopausa ou da menopausa','Avaliação hormonal e conduta individualizada'],['Lipedema','Avaliação e plano de cuidado'],['Cirurgia marcada ou recente','Avaliação pré-operatória e cuidado na recuperação']],
- 'Movimento e espiritualidade':[['Sedentarismo','Movimento possível para a sua rotina, da caminhada ao treino'],['Alimentação desorganizada','Mudanças simples e graduais'],['Falta de tempo e de constância','Pequenos passos diários: 1% ao dia'],['Pouco contato com o que dá energia e sentido','Natureza, pausas e propósito na rotina']]
+ 'Corpo e metabolismo':[['Diabetes tipo 1 ou tipo 2','Controle glicêmico e acompanhamento próximo'],['Resistência à insulina','Investigação metabólica e mudanças que revertem o quadro'],['Alterações hormonais ou da tireoide','Avaliação hormonal e da tireoide, com conduta individualizada'],['Falta de vitaminas e minerais','Investigação laboratorial e reposição individualizada'],['Dificuldade para emagrecer ou efeito sanfona','Investigação metabólica e estratégia individual'],['Sintomas da perimenopausa ou da menopausa','Avaliação hormonal e conduta individualizada'],['Lipedema','Avaliação e plano de cuidado'],['Cirurgia marcada ou recente','Avaliação pré-operatória e cuidado na recuperação']],
+ 'Movimento e espiritualidade':[['Sedentarismo','Movimento possível para a sua rotina, da caminhada ao treino'],['Alimentação desorganizada','Mudanças simples e graduais'],['Falta de tempo e de constância','Pequenos passos diários: 1% ao dia'],['Pouco contato com o que dá energia e sentido','Natureza, pausas e propósito na rotina'],['Pouca água ao longo do dia','Quantidade ideal de água calculada para o seu peso']],
+ 'Nutrologia feminina':[['Alterações hormonais da mulher','Cuidado individualizado em cada fase'],['Sintomas da perimenopausa ou da menopausa','Avaliação hormonal e conduta individualizada'],['Dificuldade para emagrecer e perder gordura','Estratégia para emagrecer preservando a massa muscular'],['Obesidade e alterações metabólicas','Tratamento e acompanhamento contínuo'],['Resistência à insulina','Investigação metabólica e mudanças que revertem o quadro'],['Falta de vitaminas e minerais','Investigação laboratorial e reposição individualizada'],['Perda de massa óssea ou muscular','Avaliação e plano para força e estrutura'],['Ponto de partida nutricional','Avaliação nutricional e metabólica completa']],
+ 'Nutrologia pediátrica':[['Crescimento e desenvolvimento da criança','Avaliação e acompanhamento de cada etapa'],['Obesidade infantil','Cuidado com a criança e orientação para a família'],['Sobrepeso e alterações metabólicas','Intervenção cedo, com acompanhamento próximo'],['Falta de vitaminas e minerais','Investigação e reposição para crescer bem'],['Seletividade alimentar','Estratégias para ampliar a alimentação em casa'],['Alterações do metabolismo','Investigação e acompanhamento'],['Alterações da tireoide','Avaliação da função tireoidiana e acompanhamento']]
 };
 const SLIDES=[
  {n:1,nome:'Capa',fixo:1},{n:9,nome:'O cuidado 360 (tripé)'},{n:2,nome:'Áreas de cuidado'},{n:5,nome:'O que vamos cuidar'},{n:3,nome:'O que está incluso'},{n:4,nome:'Jornada: 1% todos os dias'},
@@ -986,7 +1006,8 @@ function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r
  AREAS.forEach(a=>{if(!S.areaList.some(x=>x.id===a.id))S.areaList.push(JSON.parse(JSON.stringify(a)))});
  S.areaList.forEach(a=>{if(!a.f)a.f='x'});[9,10].forEach(n=>{if(S.slides[n]===undefined)S.slides[n]=true});
  ADD_PADRAO.forEach(d=>{if(!S.adds.some(a=>a.id===d.id))S.adds.splice(Math.min(S.adds.length,3),0,JSON.parse(JSON.stringify(d)))});
- Object.entries(CUIDAR_PADRAO).forEach(([c,arr])=>{if(!S.cuidar[c])S.cuidar[c]=arr.map(([p,s])=>({p,s,on:0}))})}
+ Object.entries(CUIDAR_PADRAO).forEach(([c,arr])=>{if(!S.cuidar[c])S.cuidar[c]=arr.map(([p,s])=>({p,s,on:0}));else arr.forEach(([p,s])=>{if(!S.cuidar[c].some(r=>r.p===p))S.cuidar[c].push({p,s,on:0})})});
+ if(!S.mig4){S.mig4=1;const d=S.areaList.find(a=>a.id==='diabetes');if(d&&d.nome==='Diabetes tipo 2')d.nome='Diabetes tipos 1 e 2';const cm=S.cuidar['Corpo e metabolismo'];if(cm){const i=cm.findIndex(r=>r.p==='Diabetes tipo 2');if(i>-1){const j=cm.findIndex(r=>r.p==='Diabetes tipo 1 ou tipo 2');if(j>-1){cm[j].on=cm[j].on||cm[i].on;cm.splice(i,1)}else cm[i].p='Diabetes tipo 1 ou tipo 2'}}}}
 let svT;function save(){clearTimeout(svT);svT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},250)}
 function getK(k){return k.split('.').reduce((o,p)=>o&&o[p],S)}
 function setK(k,v){const ps=k.split('.');let o=S;ps.slice(0,-1).forEach(p=>o=o[p]);o[ps[ps.length-1]]=v}
